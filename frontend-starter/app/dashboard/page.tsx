@@ -12,6 +12,7 @@ import { WeeksTable } from "@/components/dash/WeeksTable";
 import { HolidayCalendar } from "@/components/dash/HolidayCalendar";
 import { WeekPanel } from "@/components/dash/WeekPanel";
 import { Segmented } from "@/components/dash/bits";
+import { DEMO_MODE } from "@/lib/n8n";
 
 type Tab = "overview" | "weeks" | "calendar";
 
@@ -66,12 +67,12 @@ export default function DashboardPage() {
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {source && (
-            <span className="source-pill" title={source === "demo" ? t("Live data is unavailable; showing the last saved copy") : t("Data as of {x}", { x: timeOf(data?.generated_at ?? "", locale) })}>
+            <span className="source-pill" title={source === "demo" && DEMO_MODE ? t("Synthetic demo data, generated in the browser") : source === "demo" ? t("Live data is unavailable; showing the last saved copy") : t("Data as of {x}", { x: timeOf(data?.generated_at ?? "", locale) })}>
               <span className="relative flex h-2 w-2">
                 {source === "live" && auto && <span className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-70" style={{ background: "var(--status-good)" }} />}
                 <span className="source-dot relative" style={{ background: source === "live" ? "var(--status-good)" : "var(--status-warning)" }} />
               </span>
-              {source === "live" ? t("Live data") : t("Saved copy")}
+              {source === "live" ? t("Live data") : DEMO_MODE ? t("Demo data") : t("Saved copy")}
               <span className="font-medium text-muted" aria-live="polite">
                 · {t("updated")} {ago(now, updatedAt)}
                 {nextIn !== null && !loading ? ` · ${t("next in {n} s", { n: nextIn })}` : ""}

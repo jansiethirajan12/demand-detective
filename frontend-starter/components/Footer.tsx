@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
 import { useT } from "@/lib/i18n";
+import { DEMO_MODE } from "@/lib/n8n";
 
 const COLUMNS = [
   {
@@ -63,7 +64,7 @@ export function Footer() {
           </span>
           <span className="flex items-start gap-2 md:items-center">
             <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent md:mt-0" aria-hidden="true" />
-            {t("Data")}: TVB Paznaun-Ischgl / Feratel · Contwise (CC-BY) · JOANNEUM Research · OpenHolidays (ODbL) · Open-Meteo (CC BY 4.0)
+            {t("Data")}: {DEMO_MODE ? t("synthetic demo data, not real figures") : "TVB Paznaun-Ischgl / Feratel · Contwise (CC-BY) · JOANNEUM Research · OpenHolidays (ODbL) · Open-Meteo (CC BY 4.0)"}
           </span>
         </div>
       </div>

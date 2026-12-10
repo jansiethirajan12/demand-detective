@@ -1,13 +1,12 @@
 /**
  * Dashboard data: one call to the n8n workflow "team-07 · API overview" (GET team-07-overview),
  * which reads the team_07_* tables in the shared Supabase. If n8n cannot be reached, the app falls
- * back to the snapshot in public/demo/overview.json so the dashboard never goes blank in a demo.
+ * back to the synthetic demo data (lib/mock) so the dashboard never goes blank.
  */
-import { callWebhook, WebhookError } from "@/lib/n8n";
+import { callWebhook, DEMO_MODE, WebhookError } from "@/lib/n8n";
 import { getLang } from "@/lib/i18n";
 
 export const OVERVIEW_WEBHOOK = "team-07-overview";
-export const DEMO_SNAPSHOT = "/demo/overview.json";
 
 export type QualityFlag = "green" | "yellow" | "red";
 
@@ -167,15 +166,14 @@ export async function fetchDashboard(signal?: AbortSignal): Promise<DashboardRes
   try {
     const raw = await callWebhook<unknown>(OVERVIEW_WEBHOOK, undefined, { method: "GET", timeoutMs: 30_000, signal });
     const value = Array.isArray(raw) ? raw[0] : raw; // n8n may wrap a single item in a list
-    if (isDashboard(value)) return { data: value, source: "live" };
+    if (isDashboard(value)) return { data: value, source: DEMO_MODE ? "demo" : "live" };
     reason = "n8n answered, but not with dashboard data.";
   } catch (error) {
     if (signal?.aborted) throw error;
     reason = error instanceof WebhookError || error instanceof Error ? error.message : String(error);
   }
-  const response = await fetch(DEMO_SNAPSHOT, { signal });
-  if (!response.ok) throw new Error(`${reason} The demo snapshot could not be loaded either.`);
-  return { data: (await response.json()) as DashboardData, source: "demo", error: reason };
+  const { overview } = await import("@/lib/mock/overview");
+  return { data: overview(), source: "demo", error: reason };
 }
 
 /* ------------------------------------------------------------------ formatting (fixed en-US locale) */

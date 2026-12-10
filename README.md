@@ -6,6 +6,8 @@ Built in 24 hours by Team 07 at the **TTF Hackathon 2026** (Tourism Technology F
 
 ![Landing page](docs/screenshots/01-landing.png)
 
+_Screenshots from the hackathon. The [live demo](#live-demo) runs on synthetic data._
+
 ## The problem
 
 Every tourism office knows *what* happened last week. Nobody can tell them *why*, or what to do next.
@@ -42,7 +44,7 @@ Next.js app ──HTTP──▶ n8n webhooks ──SQL──▶ Supabase (Postgr
 
 | Folder | Contents |
 |---|---|
-| `frontend-starter/` | The web app |
+| `frontend-starter/` | The web app (`lib/mock/`: the demo backend with synthetic data) |
 | `workflows/` | n8n workflows as JSON, plus their code and SQL nodes |
 | `supabase/` | Database schema |
 | `scripts/` | Data loading, driver model fitting, agent evaluation |
@@ -58,16 +60,27 @@ I (Jansi Rani) built most of the frontend:
 - Redesigned the Explain and Alerts pages for business readers: plain-language reasons, a clean ranked list and evidence on demand.
 - Produced the pitch: the deck, the automated screenshot script and the pitch video builder in `presentation/`.
 
+## Live demo
+
+**Demo link:** _add your Vercel link here_
+
+The hackathon backend and the tourism board's data are not public, so the demo runs in **demo mode**: every call the app would send to n8n is answered in the browser by [`frontend-starter/lib/mock`](frontend-starter/lib/mock) with **synthetic data**. All pages work. You can explain any day, week or date range, get campaign plans, check your own idea, reanalyse with a note, and manage alert rules.
+
+The synthetic season is generated from known drivers: school holidays in seven source markets, the Easter date (20 April 2025, then 5 April 2026, then 28 March 2027), season dates, snow, weekdays and a few planted surprises and data glitches. Because the demo knows its own drivers, its explanations split each change exactly and leave the noise as "unexplained". None of the numbers are real figures from Paznaun-Ischgl. The demo mode was added after the hackathon for this portfolio version.
+
 ## Run it locally
 
 ```bash
 cd frontend-starter
 npm install
-cp .env.local.example .env.local   # point NEXT_PUBLIC_N8N_WEBHOOK_BASE at your n8n
-npm run dev
+npm run dev        # demo mode: no backend needed
 ```
 
-The app needs the n8n workflows and a Supabase database to show data. The hackathon's n8n instance and the tourism board's data are not public, so they are not included in this repository.
+To run against a real backend, copy `.env.local.example` to `.env.local` and set `NEXT_PUBLIC_N8N_WEBHOOK_BASE` to your n8n, with the workflows from `workflows/` and the schema from `supabase/`.
+
+## Deploy
+
+On [Vercel](https://vercel.com): import this repository, set **Root Directory** to `frontend-starter`, and deploy. No environment variables are needed for demo mode.
 
 ## Data and credits
 

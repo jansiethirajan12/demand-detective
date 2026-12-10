@@ -1,3 +1,4 @@
+import { DEMO_MODE } from "@/lib/n8n";
 /**
  * German texts. The key is the English text used in the code; a missing key stays English.
  * {name} marks a value that is filled in. Tone: plain business German, formal "Sie".
@@ -6,6 +7,11 @@ export const DE: Record<string, string> = {
   // ---- shell
   "Skip to content": "Zum Inhalt springen",
   "Live info": "Live-Info",
+  "Demo": "Demo",
+  "Demo data": "Demo-Daten",
+  "synthetic demo data, not real figures": "synthetische Demo-Daten, keine echten Zahlen",
+  "Synthetic demo data, generated in the browser": "Synthetische Demo-Daten, im Browser erzeugt",
+  "Hackathon prototype with synthetic data: not real figures from Paznaun-Ischgl": "Hackathon-Prototyp mit synthetischen Daten: keine echten Zahlen aus Paznaun-Ischgl",
   "Paznaun-Ischgl · 22,078 beds monitored · Winter 2026/27 forecast, updated live": "Paznaun-Ischgl · 22.078 Betten im Blick · Prognose Winter 2026/27, laufend aktualisiert",
   "Season start in": "Saisonstart in",
   "Demand Intelligence": "Nachfrage-Intelligenz",

@@ -11,6 +11,7 @@ import { StrategyCard } from "./StrategyCard";
 import { CustomStrategyCard } from "./CustomStrategyCard";
 import { ConfirmPlanDialog } from "./ConfirmPlanDialog";
 import { StrategyFeedbackPanel } from "./StrategyFeedbackPanel";
+import { DEMO_MODE } from "@/lib/n8n";
 
 const emptyFb = (i: number): StrategyFeedback => ({ strategy_idx: i, vote: null, tags: [], text: "", ignore: false });
 const hasCorrection = (f: StrategyFeedback) => f.text.trim().length > 0 || f.tags.length > 0 || f.ignore;
@@ -172,7 +173,9 @@ export function StrategyView({
       <p className="flex items-start gap-2 text-xs text-muted">
         <ShieldCheck className="mt-px h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         <span>
-          {t("How this was made: the target window, launch date and room to fill are computed from TVB stays, forecast and booking lead time, OpenHolidays (ODbL), the TVB event calendar and Contwise. The AI only picks and words the strategies; markets, channels and dates are checked, and sentences with numbers not in the data (for example invented discounts) are removed. No guest data is used.")}
+          {DEMO_MODE
+            ? t("How this was made (demo): the target window, launch date and room to fill are computed from the synthetic demo data; the strategies come from templates. In the live version an AI picks and words them, and markets, channels and dates are checked against the data. No guest data is used.")
+            : t("How this was made: the target window, launch date and room to fill are computed from TVB stays, forecast and booking lead time, OpenHolidays (ODbL), the TVB event calendar and Contwise. The AI only picks and words the strategies; markets, channels and dates are checked, and sentences with numbers not in the data (for example invented discounts) are removed. No guest data is used.")}
         </span>
       </p>
       {confirmIdx !== null && (

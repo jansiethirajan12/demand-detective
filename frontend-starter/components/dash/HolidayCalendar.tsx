@@ -6,6 +6,7 @@ import type { DashboardData } from "@/lib/dashboard";
 import { MAIN_SEASONS, MARKETS, fmtInt, fmtRange, fmtSignedPct, inSeason } from "@/lib/dashboard";
 import { CardHead, Segmented } from "./bits";
 import { UpcomingHolidays } from "./HolidayExtras";
+import { DEMO_MODE } from "@/lib/n8n";
 
 /** Sequential blue ramp for holiday coverage (0 = no holiday). */
 function coverageColor(c: number): string {
@@ -231,7 +232,7 @@ export function HolidayCalendar({ data, onSelectWeek }: { data: DashboardData; o
           {tr("top event")}
         </span>
       </div>
-      <p className="mt-2 text-xs text-muted">Holidays: OpenHolidays (ODbL); UK dates hardcoded and approximate. Denmark returns no data from the source.</p>
+      <p className="mt-2 text-xs text-muted">{DEMO_MODE ? "Holidays: approximate demo calendar." : "Holidays: OpenHolidays (ODbL); UK dates hardcoded and approximate. Denmark returns no data from the source."}</p>
     </section>
 
     <UpcomingHolidays data={data} onSelectWeek={onSelectWeek} />

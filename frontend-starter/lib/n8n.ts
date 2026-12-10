@@ -19,6 +19,13 @@ const WEBHOOK_BASE = (process.env.NEXT_PUBLIC_N8N_WEBHOOK_BASE || BASE_FROM_N8N 
 /** The n8n address without the trailing /webhook, for paths like "webhook-test/...". */
 const N8N_ROOT = WEBHOOK_BASE.replace(/\/webhook$/, "");
 
+/**
+ * Demo mode: with no n8n address configured (or NEXT_PUBLIC_DEMO_MODE=1), every webhook call is answered
+ * in the browser by lib/mock with synthetic data, so the public demo runs without a backend.
+ */
+const CONFIGURED = Boolean((process.env.NEXT_PUBLIC_N8N_WEBHOOK_BASE || process.env.NEXT_PUBLIC_N8N_BASE || "").trim());
+export const DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE === "1" || !CONFIGURED;
+
 /** Default wait: 120 seconds. Workflows with several AI steps or scrapers can take a while. */
 const DEFAULT_TIMEOUT_MS = 120_000;
 
@@ -74,6 +81,10 @@ export function webhookUrl(path: string): string {
 export async function callWebhook<T = unknown>(path: string, data?: unknown, options: WebhookOptions = {}): Promise<T> {
   if (options.signal?.aborted) {
     throw new WebhookError(`The call to webhook "${path}" was cancelled.`, path);
+  }
+  if (DEMO_MODE) {
+    const { mockWebhook } = await import("@/lib/mock");
+    return (await mockWebhook(path, data)) as T;
   }
   const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
   const method = options.method ?? "POST";

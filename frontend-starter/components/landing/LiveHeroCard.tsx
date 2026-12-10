@@ -8,6 +8,7 @@ import type { DashboardData, DataSource } from "@/lib/dashboard";
 import { fmtCompact, fmtDate, fmtInt, fmtShare, fmtSignedPct, SEASONS, inSeason } from "@/lib/dashboard";
 import { SEASON_START } from "@/components/ui/Countdown";
 import { ago } from "./useLive";
+import { DEMO_MODE } from "@/lib/n8n";
 
 const W = 320;
 const H = 96;
@@ -68,7 +69,7 @@ export function LiveHeroCard({
             {source === "live" && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-70" />}
             <span className={`relative inline-flex h-2 w-2 rounded-full ${source === "live" ? "bg-emerald-500" : source === "demo" ? "bg-amber-400" : "bg-slate-300"}`} />
           </span>
-          {source === "live" ? t("Live data") : source === "demo" ? t("Saved copy") : t("Connecting")}
+          {source === "live" ? t("Live data") : source === "demo" ? (DEMO_MODE ? t("Demo data") : t("Saved copy")) : t("Connecting")}
           <span className="text-slate-400">·</span>
           {loading ? <span className="spinner h-3 w-3 text-slate-400" aria-label={t("Refreshing")} /> : <span aria-live="polite">{ago(now, updatedAt)}</span>}
         </span>

@@ -9,7 +9,6 @@ import { callWebhook, WebhookError } from "@/lib/n8n";
 import { setDemoAlertStatus } from "@/lib/demo";
 
 export const AGENT_WEBHOOK = "team-07-agent";
-export const DEMO_EXPLANATION = "/demo/explain-2026-W16.json";
 
 export type ChangeType =
   | "real_drop"
@@ -468,11 +467,10 @@ export async function checkRules() {
   return r;
 }
 
-/** Saved real answer (2026-W16) so the page still shows something when n8n is unreachable. */
+/** Demo answer (2026-W16, synthetic data) so the page still shows something when n8n is unreachable. */
 export async function loadDemoExplanation(): Promise<Explanation> {
-  const res = await fetch(DEMO_EXPLANATION, { cache: "no-store" });
-  if (!res.ok) throw new Error("The demo snapshot is missing.");
-  return (await res.json()) as Explanation;
+  const { explainDemo } = await import("@/lib/mock/explain");
+  return explainDemo({ scope: "week", week: "2026-W16", compare: "py" });
 }
 
 /** Lets the bell refresh right after the inbox changed something. */

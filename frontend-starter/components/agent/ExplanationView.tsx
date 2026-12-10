@@ -12,6 +12,7 @@ import { SuggestStrategies } from "@/components/strategy/SuggestStrategies";
 import { DriverBreakdown } from "./DriverBreakdown";
 import { useLang } from "@/lib/i18n";
 import { signedPct } from "./plain";
+import { DEMO_MODE } from "@/lib/n8n";
 
 const emptyFb = (i: number): FeedbackItem => ({ reason_idx: i, vote: null, tags: [], text: "", ignore: false });
 const hasCorrection = (f: FeedbackItem) => f.text.trim().length > 0 || f.tags.length > 0 || f.ignore;
@@ -173,7 +174,9 @@ export function ExplanationView({
       <p className="flex items-start gap-2 text-xs text-muted">
         <ShieldCheck className="mt-px h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         <span>
-          {tt("How this was made: all numbers are calculated directly from TVB Paznaun-Ischgl stays, free beds and booking lead time, OpenHolidays (ODbL), Open-Meteo (CC BY 4.0), the TVB event calendar and Contwise. Only the wording of the reasons is written by AI, and every number in it is checked against these facts.")}
+          {DEMO_MODE
+            ? tt("How this was made (demo): all numbers come from synthetic data generated in the browser from known drivers (school holidays, Easter, season dates, snow), so the split is exact. In the live version the numbers come from SQL and only the wording is written by AI, checked against the facts.")
+            : tt("How this was made: all numbers are calculated directly from TVB Paznaun-Ischgl stays, free beds and booking lead time, OpenHolidays (ODbL), Open-Meteo (CC BY 4.0), the TVB event calendar and Contwise. Only the wording of the reasons is written by AI, and every number in it is checked against these facts.")}
           {created && ` ${tt("Version {v} of {n}, created {c}.", { v: e.version, n: e.versions?.length || 1, c: created })}`}
         </span>
       </p>

@@ -12,6 +12,7 @@ import { useAlerts } from "@/lib/useAlerts";
 import { useT } from "@/lib/i18n";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { LangToggle } from "@/components/LangToggle";
+import { DEMO_MODE } from "@/lib/n8n";
 
 const NAV = [
   { href: "/", label: "Overview", Icon: Compass },
@@ -62,10 +63,12 @@ export function Header() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
               </span>
-              {t("Live info")}
+              {DEMO_MODE ? t("Demo") : t("Live info")}
             </span>
             <span className="hidden truncate text-white/70 md:inline">
-              {t("Paznaun-Ischgl · 22,078 beds monitored · Winter 2026/27 forecast, updated live")}
+              {DEMO_MODE
+                ? t("Hackathon prototype with synthetic data: not real figures from Paznaun-Ischgl")
+                : t("Paznaun-Ischgl · 22,078 beds monitored · Winter 2026/27 forecast, updated live")}
             </span>
           </div>
           <div className="flex shrink-0 items-center gap-2 text-white/90">
