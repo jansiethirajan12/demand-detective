@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   title: { default: `${APP.name} — Demand Intelligence & Action Planner`, template: `%s · ${APP.name}` },
   description: APP.tagline || undefined,
   robots: { index: false, follow: false },
-  icons: { icon: "/favicon.svg" },
+  icons: { icon: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/favicon.svg` },
 };
 
 export const viewport: Viewport = {

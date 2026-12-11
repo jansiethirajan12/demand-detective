@@ -9,7 +9,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "postbuild": "node scripts/netlify-redirects.mjs"
+    "postbuild": "node scripts/postbuild.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.70.0",

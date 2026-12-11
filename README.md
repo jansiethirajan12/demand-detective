@@ -80,7 +80,10 @@ To run against a real backend, copy `.env.local.example` to `.env.local` and set
 
 ## Deploy
 
-The app builds as a static site (`output: "export"` in `next.config.mjs`), so any static host can serve it. [`netlify.toml`](netlify.toml) has the Netlify settings: base directory `frontend-starter`, build command `npm run build`, publish directory `out`. Demo mode needs no environment variables.
+The app builds as a static site (`output: "export"` in `next.config.mjs`), so any static host can serve it. Demo mode needs no environment variables.
+
+- **GitHub Pages:** [`.github/workflows/pages.yml`](.github/workflows/pages.yml) builds and publishes the demo on every push to `main` (repository settings → Pages → Source: GitHub Actions). It sets `NEXT_PUBLIC_BASE_PATH` because the site lives under `/<repository>/`.
+- **Netlify:** [`netlify.toml`](netlify.toml) has the settings (base `frontend-starter`, publish `out`).
 
 ## Data and credits
 
