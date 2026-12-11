@@ -53,14 +53,6 @@ Next.js app ──HTTP──▶ n8n webhooks ──SQL──▶ Supabase (Postgr
 | `presentation/` | Scripts that made the screenshots and the pitch video |
 | `PLAN.md`, `AGENT_PLAN.md`, `STRATEGY_PLAN.md`, `FRONTEND_PLAN.md` | Design documents written during the hackathon |
 
-## My role
-
-I (Jansi Rani) built most of the frontend:
-
-- Redesigned the app in the destination's visual style and built the live landing page.
-- Built the dashboard's tabs and the week detail drawer (verdict first, one recommended action).
-- Redesigned the Explain and Alerts pages for business readers: plain-language reasons, a clean ranked list and evidence on demand.
-- Produced the pitch: the deck, the automated screenshot script and the pitch video builder in `presentation/`.
 
 ## Live demo
 
