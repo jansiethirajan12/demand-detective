@@ -1,0 +1,6 @@
+# Netlify settings: build the Next.js app in frontend-starter/ (demo mode, no environment variables needed).
+# Paths in [build] are relative to the base directory.
+[build]
+  base = "frontend-starter"
+  command = "npm run build"
+  publish = ".next"
