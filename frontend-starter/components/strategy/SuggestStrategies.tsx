@@ -28,12 +28,12 @@ export function SuggestStrategies({ explanationId, changeType }: { explanationId
   }, [explanationId]);
 
   const go = async () => {
-    if (existing) return router.push(`/strategies/${existing.set_id}`);
+    if (existing) return router.push(`/strategies/view?id=${existing.set_id}`);
     setBusy(true);
     setError(null);
     try {
       const s = await strategize(explanationId);
-      router.push(`/strategies/${s.set_id}`);
+      router.push(`/strategies/view?id=${s.set_id}`);
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
       setBusy(false);

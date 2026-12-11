@@ -97,7 +97,7 @@ export default function StrategiesPage() {
               const chosen = s.status === "accepted" ? (s.accepted_idx === 3 ? s.custom_title : s.titles[s.accepted_idx ?? 0]) : null;
               return (
                 <li key={s.set_id}>
-                  <Link href={`/strategies/${s.set_id}`} className="group grid gap-4 border border-line bg-white p-5 text-inherit no-underline transition-shadow hover:shadow-[var(--shadow-premium)] sm:grid-cols-[auto_1fr_auto] sm:items-center">
+                  <Link href={`/strategies/view?id=${s.set_id}`} className="group grid gap-4 border border-line bg-white p-5 text-inherit no-underline transition-shadow hover:shadow-[var(--shadow-premium)] sm:grid-cols-[auto_1fr_auto] sm:items-center">
                     <span className={`flex h-10 w-10 items-center justify-center text-white ${s.mode === "recover" ? "bg-accent" : "bg-slate-900"}`} aria-hidden="true"><Icon className="h-5 w-5" /></span>
                     <div className="min-w-0">
                       <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -175,7 +175,7 @@ function ChosenBoard({ sets, loading, confirmed }: { sets: StrategySetSummary[];
             return (
               <li key={s.set_id} id={`chosen-${s.set_id}`}>
                 <Link
-                  href={`/strategies/${s.set_id}`}
+                  href={`/strategies/view?id=${s.set_id}`}
                   className={`group flex h-full flex-col gap-3 border bg-white p-5 text-inherit no-underline transition-shadow hover:shadow-[var(--shadow-premium)] ${hot ? "border-[var(--delta-good)] shadow-[var(--shadow-premium)]" : "border-line"}`}
                 >
                   <div className="flex items-start justify-between gap-3">

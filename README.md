@@ -80,7 +80,7 @@ To run against a real backend, copy `.env.local.example` to `.env.local` and set
 
 ## Deploy
 
-On [Vercel](https://vercel.com): import this repository, set **Root Directory** to `frontend-starter`, and deploy. No environment variables are needed for demo mode.
+The app builds as a static site (`output: "export"` in `next.config.mjs`), so any static host can serve it. [`netlify.toml`](netlify.toml) has the Netlify settings: base directory `frontend-starter`, build command `npm run build`, publish directory `out`. Demo mode needs no environment variables.
 
 ## Data and credits
 

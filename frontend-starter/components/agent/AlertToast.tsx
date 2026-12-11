@@ -38,7 +38,7 @@ export function AlertToast({ alert, onClose }: { alert: Alert | null; onClose: (
       </div>
       <div className="mt-3 flex items-center gap-3">
         <span className={SEVERITY_BADGE[alert.severity] ?? "badge-gray"}>{alert.severity}</span>
-        <Link href={`/alerts/${alert.id}`} className="btn-ghost !text-xs" onClick={onClose}>Open the reasons →</Link>
+        <Link href={`/alerts/view?id=${alert.id}`} className="btn-ghost !text-xs" onClick={onClose}>Open the reasons →</Link>
       </div>
     </div>
   );

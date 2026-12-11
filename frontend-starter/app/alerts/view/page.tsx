@@ -3,7 +3,8 @@
 import { friendlyError } from "@/lib/errors";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
+import { Suspense } from "react";
 import { ArrowLeft, Check, ChevronRight, X } from "lucide-react";
 import { listAlerts, ruleInfo, setAlertStatus, type Alert } from "@/lib/agent";
 import { actByText, ruleValue } from "@/components/agent/AlertRules";
@@ -15,9 +16,8 @@ import { SeverityPill } from "@/components/agent/ChangeSummary";
 import { CHANGE_PLAIN, relTime } from "@/components/agent/plain";
 
 /** One alert: marks it read and shows the agent's explanation (same view as /explain). */
-export default function AlertDetailPage() {
-  const params = useParams<{ id: string }>();
-  const id = Number(params.id);
+function AlertDetailPageInner() {
+  const id = Number(useSearchParams().get("id"));
   const x = useExplanation();
   const { open, ask, askDemo } = x;
   const [alert, setAlert] = useState<Alert | null>(null);
@@ -214,5 +214,14 @@ export default function AlertDetailPage() {
       )}
       {x.data && <ExplanationView e={x.data} busy={x.busy} onOpen={x.open} onReanalyse={x.reanalyse} hideSeverity />}
     </div>
+  );
+}
+
+/** The id comes from the address (?id=…), so the page works as a static file. */
+export default function AlertDetailPage() {
+  return (
+    <Suspense>
+      <AlertDetailPageInner />
+    </Suspense>
   );
 }

@@ -2,16 +2,16 @@
 
 import { useT } from "@/lib/i18n";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
+import { Suspense } from "react";
 import { ArrowLeft, ChevronRight } from "lucide-react";
 import { useStrategySet } from "@/lib/useStrategySet";
 import { MODE_PLAIN } from "@/lib/strategy";
 import { StrategyView } from "@/components/strategy/StrategyView";
 
-export default function StrategySetPage() {
+function StrategySetPageInner() {
   const t = useT();
-  const params = useParams<{ id: string }>();
-  const id = Number(params.id);
+  const id = Number(useSearchParams().get("id"));
   const x = useStrategySet(Number.isInteger(id) && id > 0 ? id : null);
   const s = x.data;
 
@@ -46,5 +46,14 @@ export default function StrategySetPage() {
       )}
       {s && <StrategyView s={s} busy={x.busy} onOpen={x.open} onReanalyse={x.reanalyse} onCustom={x.custom} onDecide={x.decide} />}
     </div>
+  );
+}
+
+/** The id comes from the address (?id=…), so the page works as a static file. */
+export default function StrategySetPage() {
+  return (
+    <Suspense>
+      <StrategySetPageInner />
+    </Suspense>
   );
 }

@@ -60,7 +60,7 @@ function AlertCard({ a, onDismiss, now }: { a: Alert; onDismiss: (a: Alert) => v
   return (
     <li className={`group relative flex border bg-white transition-shadow hover:shadow-[var(--shadow-premium)] ${unread ? "border-slate-300" : "border-line"} ${a.status === "dismissed" ? "opacity-60" : ""}`}>
       <span className="w-1.5 shrink-0" style={{ background: TONE_BAR[tone] }} aria-hidden="true" />
-      <Link href={`/alerts/${a.id}`} className="grid min-w-0 flex-1 gap-4 p-5 text-inherit sm:grid-cols-[7.5rem_1fr_auto] sm:items-center">
+      <Link href={`/alerts/view?id=${a.id}`} className="grid min-w-0 flex-1 gap-4 p-5 text-inherit sm:grid-cols-[7.5rem_1fr_auto] sm:items-center">
         <div>
           <p className="font-display text-3xl font-black leading-none tabular-nums" style={{ color }}>
             {pct === null ? "–" : a.alert_type ? ruleValue(a.alert_type, pct) : signedPct(pct)}
