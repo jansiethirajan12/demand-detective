@@ -21,6 +21,17 @@ export const metadata: Metadata = {
   description: APP.tagline || undefined,
   robots: { index: false, follow: false },
   icons: { icon: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/favicon.svg` },
+  // Link previews (LinkedIn, Slack, X) use this image and text.
+  metadataBase: new URL("https://jansiethirajan12.github.io"),
+  openGraph: {
+    type: "website",
+    siteName: "Demand Detective",
+    title: "Demand Detective: AI demand intelligence for tourism",
+    description: "Explains why tourism demand drops in a given week and suggests what to do about it. Built at the TTF Hackathon 2026.",
+    url: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/`,
+    images: [{ url: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/og.png`, width: 1200, height: 627, alt: "Demand Detective season dashboard" }],
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
