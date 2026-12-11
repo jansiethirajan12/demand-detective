@@ -2,6 +2,8 @@
 
 **AI demand intelligence for a tourism board: explains *why* overnight stays fall behind the forecast, and what to do about it while there is still time.**
 
+**[Live demo](https://jansiethirajan12.github.io/demand-detective/)** (synthetic data)
+
 Built in 24 hours by Team 07 at the **TTF Hackathon 2026** (Tourism Technology Festival, Salzburg, 7–8 November 2026), Challenge 04 *"Overnight Data Without Explanation"* with Tourism Board Paznaun-Ischgl (Tyrol, Austria).
 
 ![Landing page](docs/screenshots/01-landing.png)
@@ -62,7 +64,7 @@ I (Jansi Rani) built most of the frontend:
 
 ## Live demo
 
-**Demo link:** _add your Vercel link here_
+**Try it: [jansiethirajan12.github.io/demand-detective](https://jansiethirajan12.github.io/demand-detective/)**
 
 The hackathon backend and the tourism board's data are not public, so the demo runs in **demo mode**: every call the app would send to n8n is answered in the browser by [`frontend-starter/lib/mock`](frontend-starter/lib/mock) with **synthetic data**. All pages work. You can explain any day, week or date range, get campaign plans, check your own idea, reanalyse with a note, and manage alert rules.
 
